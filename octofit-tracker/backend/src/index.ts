@@ -5,8 +5,7 @@ import mongoose from 'mongoose'
 import app from './app'
 
 const PORT = process.env.PORT || 8000
-const MONGO_URI = process.env.MONGO_URI || 'mongodb://localhost:27017/octofit'
-
+const MONGO_URI = process.env.MONGO_URI || 'mongodb://localhost:27017/octofit_db'
 async function start() {
   try {
     await mongoose.connect(MONGO_URI)
@@ -19,3 +18,12 @@ async function start() {
 }
 
 start()
+
+// Codespaces-aware API URL support
+const computedApiUrl = process.env.API_URL || (
+  process.env.CODESPACE_NAME
+    ? `https://${process.env.CODESPACE_NAME}-8000.githubpreview.dev`
+    : `http://localhost:${PORT}`
+)
+process.env.API_URL = computedApiUrl
+console.log(`API_URL set to ${process.env.API_URL}`)
